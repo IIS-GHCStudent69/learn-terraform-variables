@@ -8,9 +8,48 @@ data "aws_ami" "amazon_linux" {
   }
 }
 
+resource "aws_security_group" "cards_server_sg" {
+  name        = "cards-server-sg"
+  description = "Allow SSH and HTTP access to cards_server"
+  vpc_id      = module.vpc.vpc_id
+
+  ingress {
+    description = "SSH from your IP"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["YOUR_PUBLIC_IP/32"] # Replace with your IP, or avoid 0.0.0.0/0 in production
+  }
+
+  ingress {
+    description = "HTTP access"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    project     = "project-alpha"
+    environment = "development"
+  }
+}
+
 resource "aws_instance" "cards_server" {
-  ami           = data.aws_ami.amazon_linux.id
-  instance_type = var.instance_type
+  ami                         = data.aws_ami.amazon_linux.id
+  instance_type               = var.instance_type
+  subnet_id                   = module.vpc.public_subnets[0]
+  associate_public_ip_address = true
+  vpc_security_group_ids      = [aws_security_group.cards_server_sg.id]
+
+  tags = var.tags
 
   user_data = <<-EOF
     #!/bin/bash
@@ -38,7 +77,6 @@ resource "aws_instance" "cards_server" {
     # echo "<html><body><div>Hello, world!</div></body></html>" > /var/www/html/index.html
     EOF
 
-  tags = var.tags
 }
 
 output "cards_ip" {
