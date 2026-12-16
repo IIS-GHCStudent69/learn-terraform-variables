@@ -9,8 +9,6 @@ data "aws_ami" "amazon_linux" {
 }
 
 resource "aws_instance" "cards_server" {
-  count = var.instance_count
-
   ami           = data.aws_ami.amazon_linux.id
   instance_type = var.instance_type
 
