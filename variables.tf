@@ -65,15 +65,6 @@ variable "private_subnet_cidr_blocks" {
   ]
 }
 
-# variable "resource_tags" {
-#   description = "Tags to set for all resources"
-#   type        = map(string)
-#   default = {
-#     project     = "project-alpha",
-#     environment = "dev"
-#   }
-# }
-
 variable "resource_tags" {
   description = "Tags to set for all resources"
   type        = map(string)
@@ -99,25 +90,10 @@ variable "ec2_instance_type" {
 }
 
 
-# variable "instance_count" {
-#   description = "Number of EC2 instances to deploy"
-#   type        = number
-# }
-
 variable "instance_type" {
   description = "Type of EC2 instance to use"
   type        = string
 }
-
-# variable "subnet_ids" {
-#   description = "Subnet IDs for EC2 instances"
-#   type        = list(string)
-# }
-
-# variable "security_group_ids" {
-#   description = "Security group IDs for EC2 instances"
-#   type        = list(string)
-# }
 
 variable "tags" {
   description = "Tags for instances"
