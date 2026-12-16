@@ -73,5 +73,5 @@ resource "aws_instance" "cards_server" {
 
 output "cards_ip" {
   description = "IP address of cards server."
-  value       =aws_instance.cards_server.public_ip
+  value       =aws_instance.cards_server.*
 }
