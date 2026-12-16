@@ -14,14 +14,6 @@ resource "aws_security_group" "cards_server_sg" {
   vpc_id      = module.vpc.vpc_id
 
   ingress {
-    description = "SSH from your IP"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["YOUR_PUBLIC_IP/32"] # Replace with your IP, or avoid 0.0.0.0/0 in production
-  }
-
-  ingress {
     description = "HTTP access"
     from_port   = 80
     to_port     = 80
