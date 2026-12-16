@@ -25,7 +25,7 @@ module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
   # older version appears to be causing problems.
   # version = "2.64.0"
-  version = "~> 5.0"
+  # version = "~> 5.0"
   cidr = "10.0.0.0/16"
 
   azs             = data.aws_availability_zones.available.names
