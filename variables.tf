@@ -14,7 +14,7 @@ variable "vpc_cidr_block" {
 variable "instance_count" {
   description = "Number of instances to provision."
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "enable_vpn_gateway" {
